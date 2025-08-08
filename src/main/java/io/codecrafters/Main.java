@@ -1,37 +1,55 @@
 package io.codecrafters;
 
+import org.antlr.v4.runtime.CharStreams;
+import org.antlr.v4.runtime.CommonTokenStream;
+import org.antlr.v4.runtime.tree.ParseTreeWalker;
+
 import java.util.Scanner;
+import java.util.function.Predicate;
 
 public class Main {
 
     public static void main(String[] args) {
-        if (args.length != 2 || !args[0].equals("-E")) {
-            System.out.println("Usage: ./your_program.sh -E <pattern>");
-            System.exit(1);
-        }
-
-        String pattern = args[1];
-        Scanner scanner = new Scanner(System.in);
-        String inputLine = scanner.nextLine();
-
-        // You can use print statements as follows for debugging, they'll be visible when running
-        // tests.
-        System.err.println("Logs from your program will appear here!");
-
-        // Uncomment this block to pass the first stage
-
-        if (matchPattern(inputLine, pattern)) {
-            System.exit(0);
-        } else {
-            System.exit(1);
-        }
+        var parser = new RegularExpressionParserParser(
+            new CommonTokenStream(
+                new RegularExpressionParserLexer(
+                    CharStreams.fromString(args[1])
+                )
+            )
+        );
+        var listener = new RegularExpressionListener();
+        new ParseTreeWalker().walk(listener, parser.regularExpression());
+        System.exit(listener.predicate().test((input())) ? 0 : 1);
     }
 
-    public static boolean matchPattern(String inputLine, String pattern) {
-        if (pattern.length() == 1) {
-            return inputLine.contains(pattern);
-        } else {
-            throw new RuntimeException("Unhandled pattern: " + pattern);
+    private static String input() {
+        return new Scanner(System.in).nextLine();
+    }
+
+    private static final class RegularExpressionListener
+        extends RegularExpressionParserBaseListener {
+
+        private Predicate<String> predicate;
+
+        @Override
+        public void enterCharacter(RegularExpressionParserParser.CharacterContext ctx) {
+            predicate = input -> input.contains(ctx.getText());
+        }
+
+        @Override
+        public void enterAnyDigit(RegularExpressionParserParser.AnyDigitContext ctx) {
+            predicate = input -> {
+                for (var i = 0; i < input.length(); i++) {
+                    if (Character.isDigit(input.charAt(i))) {
+                        return true;
+                    }
+                }
+                return false;
+            };
+        }
+
+        Predicate<String> predicate() {
+            return predicate;
         }
     }
 }
