@@ -12,7 +12,7 @@ final class RegularExpressionBuilder extends RegularExpressionBaseListener {
     ) {
         var text = ctx.getText();
         regularExpression = new PositiveCharacterGroup(
-            IntStream.rangeClosed(1, text.length() - 1)
+            IntStream.range(1, text.length() - 1)
                 .mapToObj(text::charAt)
                 .toList()
         );

@@ -21,6 +21,7 @@ final class RegularExpressionTests {
                     1, 2, false
                     ' ', a, false
                     _, a, false
+                    ], [a], false
                     """
     )
     void givenSameCharacterRegularExpression_thenExpectedBoolean(
