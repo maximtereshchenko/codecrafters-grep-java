@@ -1,4 +1,4 @@
-grammar RegularExpressionParser;
+grammar RegularExpression;
 
 regularExpression: character | anyDigit;
 character: CHARACTER;
