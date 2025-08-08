@@ -14,6 +14,11 @@ final class RegularExpressionBuilder extends RegularExpressionBaseListener {
         regularExpression = new AnyDigitRegularExpression();
     }
 
+    @Override
+    public void enterAlphanumeric(RegularExpressionParser.AlphanumericContext ctx) {
+        regularExpression = new AlphanumericRegularExpression();
+    }
+
     RegularExpression regularExpression() {
         return regularExpression;
     }

@@ -13,6 +13,7 @@ final class RegularExpressionTests {
     @CsvSource(
         textBlock = """
                     a, a, true
+                    Z, Z, true
                     1, 1, true
                     ' ', ' ', true
                     _, _, true
@@ -45,6 +46,7 @@ final class RegularExpressionTests {
                     9, true
                     0, true
                     a, false
+                    Z, false
                     ' ', false
                     _, false
                     """
@@ -54,6 +56,25 @@ final class RegularExpressionTests {
         boolean expected
     ) {
         assertThat(factory.regularExpression("\\d").matches(character))
+            .isEqualTo(expected);
+    }
+
+    @ParameterizedTest
+    @CsvSource(
+        textBlock = """
+                    1, true
+                    a, true
+                    Z, true
+                    _, true
+                    ' ', false
+                    /, false
+                    """
+    )
+    void givenAlphanumericRegularExpression_thenExpectedBoolean(
+        char character,
+        boolean expected
+    ) {
+        assertThat(factory.regularExpression("\\w").matches(character))
             .isEqualTo(expected);
     }
 }
