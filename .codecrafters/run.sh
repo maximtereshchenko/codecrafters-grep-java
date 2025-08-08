@@ -1,11 +1,5 @@
-#!/bin/sh
-#
-# This script is used to run your program on CodeCrafters
-#
-# This runs after .codecrafters/compile.sh
-#
-# Learn more: https://codecrafters.io/program-interface
+#!/usr/bin/env bash
 
-set -e # Exit on failure
+set -Eeuo pipefail
 
-exec java -jar /tmp/codecrafters-build-grep-java/codecrafters-grep.jar "$@"
+java -jar ./target/codecrafters-grep.jar "$@"
