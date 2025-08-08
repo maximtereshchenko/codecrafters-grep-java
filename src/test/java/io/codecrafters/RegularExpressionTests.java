@@ -23,7 +23,7 @@ final class RegularExpressionTests {
                     _, a, false
                     """
     )
-    void givenCharacterRegularExpression_thenExpectedBoolean(
+    void givenSameCharacterRegularExpression_thenExpectedBoolean(
         char character,
         String regularExpression,
         boolean expected
@@ -51,7 +51,7 @@ final class RegularExpressionTests {
                     _, false
                     """
     )
-    void givenAnyDigitRegularExpression_thenExpectedBoolean(
+    void givenDigitRegularExpression_thenExpectedBoolean(
         char character,
         boolean expected
     ) {
@@ -75,6 +75,37 @@ final class RegularExpressionTests {
         boolean expected
     ) {
         assertThat(factory.regularExpression("\\w").matches(character))
+            .isEqualTo(expected);
+    }
+
+    @ParameterizedTest
+    @CsvSource(
+        textBlock = """
+                    1, [1], true
+                    a, [a], true
+                    Z, [Z], true
+                    _, [_], true
+                    ' ', [ ], true
+                    /, [/], true
+                    1, [123], true
+                    a, [abc], true
+                    Z, [XYZ], true
+                    _, [_|a], true
+                    ' ', [1 a], true
+                    /, [1/a], true
+                    1, [a], false
+                    a, [1], false
+                    Z, [a], false
+                    _, [ ], false
+                    ' ', [_], false
+                    """
+    )
+    void givenPositiveCharacterGroupRegularExpression_thenExpectedBoolean(
+        char character,
+        String regularExpression,
+        boolean expected
+    ) {
+        assertThat(factory.regularExpression(regularExpression).matches(character))
             .isEqualTo(expected);
     }
 }

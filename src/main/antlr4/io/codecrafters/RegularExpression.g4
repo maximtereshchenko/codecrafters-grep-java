@@ -1,10 +1,12 @@
 grammar RegularExpression;
 
-regularExpression: character | anyDigit | alphanumeric;
-character: CHARACTER;
-anyDigit: DIGIT_CLASS;
-alphanumeric: ALPHANUMERIC_CLASS;
+regularExpression: (positiveCharacterGroup | digit | alphanumeric | character) EOF;
+positiveCharacterGroup: '[' .+? ']';
+digit: '\\' 'd';
+alphanumeric: '\\' 'w';
+character: .;
 
+LEFT_BRACKET: '[';
+RIGHT_BRACKET: ']';
+BACKSLASH: '\\';
 CHARACTER: .;
-DIGIT_CLASS: '\\' 'd';
-ALPHANUMERIC_CLASS: '\\' 'w';

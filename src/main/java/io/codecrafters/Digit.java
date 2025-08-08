@@ -1,6 +1,6 @@
 package io.codecrafters;
 
-final class AnyDigitRegularExpression implements RegularExpression {
+final class Digit implements RegularExpression {
 
     @Override
     public boolean matches(char character) {

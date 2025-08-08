@@ -1,6 +1,6 @@
 package io.codecrafters;
 
-final class AlphanumericRegularExpression implements RegularExpression {
+final class Alphanumeric implements RegularExpression {
 
     @Override
     public boolean matches(char character) {
