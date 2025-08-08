@@ -99,9 +99,50 @@ final class RegularExpressionTests {
                     Z, [a], false
                     _, [ ], false
                     ' ', [_], false
+                    1, [abc], false
+                    a, [123], false
+                    Z, [ABC], false
+                    _, [ /|], false
+                    ' ', [/_|], false
                     """
     )
     void givenPositiveCharacterGroupRegularExpression_thenExpectedBoolean(
+        char character,
+        String regularExpression,
+        boolean expected
+    ) {
+        assertThat(factory.regularExpression(regularExpression).matches(character))
+            .isEqualTo(expected);
+    }
+
+    @ParameterizedTest
+    @CsvSource(
+        textBlock = """
+                    1, [^a], true
+                    a, [^1], true
+                    Z, [^z], true
+                    _, [^a], true
+                    ' ', [^Z], true
+                    /, [^_], true
+                    1, [^abc], true
+                    a, [^ABC], true
+                    Z, [^abc], true
+                    _, [^|/-], true
+                    ' ', [^1a_], true
+                    /, [^1_Z], true
+                    1, [^1], false
+                    a, [^a], false
+                    Z, [^Z], false
+                    _, [^_], false
+                    ' ', [^ ], false
+                    1, [^123], false
+                    a, [^abc], false
+                    Z, [^XYZ], false
+                    _, [^_/|], false
+                    ' ', [^/ _], false
+                    """
+    )
+    void givenNegativeCharacterGroupRegularExpression_thenExpectedBoolean(
         char character,
         String regularExpression,
         boolean expected

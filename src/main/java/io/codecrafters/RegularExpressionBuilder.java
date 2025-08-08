@@ -1,5 +1,6 @@
 package io.codecrafters;
 
+import java.util.List;
 import java.util.stream.IntStream;
 
 final class RegularExpressionBuilder extends RegularExpressionBaseListener {
@@ -7,15 +8,19 @@ final class RegularExpressionBuilder extends RegularExpressionBaseListener {
     private RegularExpression regularExpression;
 
     @Override
+    public void enterNegativeCharacterGroup(
+        RegularExpressionParser.NegativeCharacterGroupContext ctx
+    ) {
+        regularExpression = new NegativeCharacterGroup(
+            positiveCharacterGroup(ctx.getText(), 2)
+        );
+    }
+
+    @Override
     public void enterPositiveCharacterGroup(
         RegularExpressionParser.PositiveCharacterGroupContext ctx
     ) {
-        var text = ctx.getText();
-        regularExpression = new PositiveCharacterGroup(
-            IntStream.range(1, text.length() - 1)
-                .mapToObj(text::charAt)
-                .toList()
-        );
+        regularExpression = positiveCharacterGroup(ctx.getText(), 1);
     }
 
     @Override
@@ -35,5 +40,15 @@ final class RegularExpressionBuilder extends RegularExpressionBaseListener {
 
     RegularExpression regularExpression() {
         return regularExpression;
+    }
+
+    private PositiveCharacterGroup positiveCharacterGroup(String text, int from) {
+        return new PositiveCharacterGroup(characters(text, from));
+    }
+
+    private List<Character> characters(String text, int from) {
+        return IntStream.range(from, text.length() - 1)
+                   .mapToObj(text::charAt)
+                   .toList();
     }
 }
