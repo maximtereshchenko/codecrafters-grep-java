@@ -28,6 +28,7 @@ final class RegularExpressionTests {
                     ' ', 1,
                     _, A,
                     @, _,
+                    '', @,
                     
                     1, \\d, 1
                     2, \\d, 2
@@ -44,6 +45,7 @@ final class RegularExpressionTests {
                     ' ', \\d,
                     _, \\d,
                     @, \\d,
+                    '', \\d,
                     
                     1, \\w, 1
                     a, \\w, a
@@ -51,6 +53,7 @@ final class RegularExpressionTests {
                     _, \\w, _
                     ' ', \\w,
                     @, \\w,
+                    '', \\w,
                     
                     1, [1], 1
                     a, [a], a
@@ -64,6 +67,7 @@ final class RegularExpressionTests {
                     ' ', [1],
                     _, [A],
                     @, [_],
+                    '', [@],
                     1, [123], 1
                     a, [abc], a
                     A, [ABC], A
@@ -89,6 +93,7 @@ final class RegularExpressionTests {
                     ' ', [^ ],
                     _, [^_],
                     @, [^@],
+                    '', [^1],
                     1, [^abc], 1
                     a, [^xyz], a
                     A, [^XYZ], A
@@ -127,6 +132,14 @@ final class RegularExpressionTests {
                     12, \\d?, 1
                     @@@, @?@, @@
                     XYZ, Y1?Z, YZ
+                    
+                    1, ., 1
+                    a, ., a
+                    A, ., A
+                    ' ', ., ' '
+                    _, ., _
+                    @, ., @
+                    '', .,
                     """
     )
     void givenRegularExpression_thenExpectedMatch(

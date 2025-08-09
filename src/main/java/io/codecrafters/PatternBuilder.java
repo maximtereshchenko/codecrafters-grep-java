@@ -46,16 +46,6 @@ final class PatternBuilder extends RegularExpressionBaseListener {
     }
 
     @Override
-    public void exitDigit(RegularExpressionParser.DigitContext ctx) {
-        stack.offerLast(new Digit());
-    }
-
-    @Override
-    public void exitAlphanumeric(RegularExpressionParser.AlphanumericContext ctx) {
-        stack.offerLast(new Alphanumeric());
-    }
-
-    @Override
     public void exitLineStart(RegularExpressionParser.LineStartContext ctx) {
         stack.offerLast(LineAnchor.start());
     }
@@ -66,8 +56,23 @@ final class PatternBuilder extends RegularExpressionBaseListener {
     }
 
     @Override
+    public void exitDigit(RegularExpressionParser.DigitContext ctx) {
+        stack.offerLast(new Digit());
+    }
+
+    @Override
+    public void exitAlphanumeric(RegularExpressionParser.AlphanumericContext ctx) {
+        stack.offerLast(new Alphanumeric());
+    }
+
+    @Override
     public void exitCharacter(RegularExpressionParser.CharacterContext ctx) {
         stack.offerLast(new SameCharacter(ctx.getText().charAt(0)));
+    }
+
+    @Override
+    public void exitAnyCharacter(RegularExpressionParser.AnyCharacterContext ctx) {
+        stack.offerLast(new AnyCharacter());
     }
 
     Pattern pattern() {
