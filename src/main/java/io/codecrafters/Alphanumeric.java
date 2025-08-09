@@ -1,9 +1,9 @@
 package io.codecrafters;
 
-final class Alphanumeric implements RegularExpression {
+final class Alphanumeric extends SingleCharacterPattern {
 
     @Override
-    public boolean matches(char character) {
+    boolean matches(char character) {
         return Character.isDigit(character) ||
                    Character.isAlphabetic(character) ||
                    character == '_';

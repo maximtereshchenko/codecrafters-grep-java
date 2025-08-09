@@ -7,7 +7,7 @@ import org.antlr.v4.runtime.tree.ParseTreeWalker;
 final class RegularExpressionFactory {
 
     RegularExpression regularExpression(String regularExpression) {
-        var builder = new RegularExpressionBuilder();
+        var builder = new PatternBuilder();
         new ParseTreeWalker()
             .walk(
                 builder,
@@ -19,6 +19,6 @@ final class RegularExpressionFactory {
                     )
                 ).regularExpression()
             );
-        return builder.regularExpression();
+        return new RegularExpression(builder.pattern());
     }
 }

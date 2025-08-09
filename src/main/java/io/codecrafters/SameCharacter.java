@@ -1,6 +1,6 @@
 package io.codecrafters;
 
-final class SameCharacter implements RegularExpression {
+final class SameCharacter extends SingleCharacterPattern {
 
     private final char allowed;
 

@@ -1,6 +1,23 @@
 package io.codecrafters;
 
-interface RegularExpression {
+import java.util.Optional;
+import java.util.stream.IntStream;
 
-    boolean matches(char character);
+final class RegularExpression {
+
+    private final Pattern pattern;
+
+    RegularExpression(Pattern pattern) {
+        this.pattern = pattern;
+    }
+
+    Optional<String> match(String input) {
+        return IntStream.range(0, input.length())
+                   .mapToObj(start ->
+                                 pattern.end(input, start)
+                                     .map(end -> input.substring(start, end))
+                   )
+                   .flatMap(Optional::stream)
+                   .findAny();
+    }
 }

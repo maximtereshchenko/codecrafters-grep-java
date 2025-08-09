@@ -13,12 +13,10 @@ final class Main {
     }
 
     private static int exitCode(RegularExpression regularExpression, String input) {
-        for (var i = 0; i < input.length(); i++) {
-            if (regularExpression.matches(input.charAt(i))) {
-                return 0;
-            }
+        if (regularExpression.match(input).isEmpty()) {
+            return 1;
         }
-        return 1;
+        return 0;
     }
 
     private static String input() {
