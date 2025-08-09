@@ -11,14 +11,21 @@ final class RegularExpressionFactory {
         new ParseTreeWalker()
             .walk(
                 builder,
-                new RegularExpressionParser(
-                    new CommonTokenStream(
-                        new RegularExpressionLexer(
-                            CharStreams.fromString(regularExpression)
-                        )
-                    )
-                ).regularExpression()
+                regularExpressionParser(regularExpression).regularExpression()
             );
         return new RegularExpression(builder.pattern());
+    }
+
+    private RegularExpressionParser regularExpressionParser(String regularExpression) {
+        var regularExpressionParser = new RegularExpressionParser(
+            new CommonTokenStream(
+                new RegularExpressionLexer(
+                    CharStreams.fromString(regularExpression)
+                )
+            )
+        );
+        regularExpressionParser.removeErrorListeners();
+        regularExpressionParser.addErrorListener(new ExceptionThrowingErrorListener());
+        return regularExpressionParser;
     }
 }

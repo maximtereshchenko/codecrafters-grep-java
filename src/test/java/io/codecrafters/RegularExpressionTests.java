@@ -1,11 +1,13 @@
 package io.codecrafters;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 final class RegularExpressionTests {
 
@@ -99,6 +101,10 @@ final class RegularExpressionTests {
                     ' ', [^1 a],
                     _, [^Z_@],
                     @, [^1@_],
+                    a_A_1, A_1, A_1
+                    a_A_1, \\w\\d, _1
+                    a_A_1, [abc]\\w[ABC]\\w[123], a_A_1
+                    a_A_1, [^xyz]\\w[^XYZ], a_A
                     """
     )
     void givenRegularExpression_thenExpectedMatch(
@@ -108,5 +114,11 @@ final class RegularExpressionTests {
     ) {
         assertThat(factory.regularExpression(regularExpression).match(input))
             .isEqualTo(Optional.ofNullable(match));
+    }
+
+    @Test
+    void givenSyntaxError_thenExceptionThrown() {
+        assertThatThrownBy(() -> factory.regularExpression(""))
+            .isInstanceOf(IllegalStateException.class);
     }
 }

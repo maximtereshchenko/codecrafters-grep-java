@@ -1,14 +1,19 @@
 grammar RegularExpression;
 
-regularExpression: (negativeCharacterGroup | positiveCharacterGroup | digit | alphanumeric | character) EOF;
-negativeCharacterGroup: '[' '^' .+? ']';
-positiveCharacterGroup: '[' .+? ']';
-digit: '\\' 'd';
-alphanumeric: '\\' 'w';
-character: .;
+regularExpression: (negativeCharacterGroup |
+    positiveCharacterGroup |
+    digit |
+    alphanumeric |
+    character)+
+    EOF;
+negativeCharacterGroup: NEGATIVE_CHARACTER_GROUP;
+positiveCharacterGroup: POSITIVE_CHARACTER_GROUP;
+digit: DIGIT;
+alphanumeric: ALPHANUMERIC;
+character: CHARACTER;
 
-LEFT_BRACKET: '[';
-RIGHT_BRACKET: ']';
-CARET: '^';
-BACKSLASH: '\\';
+NEGATIVE_CHARACTER_GROUP: '[' '^' ~']'+ ']';
+POSITIVE_CHARACTER_GROUP: '[' ~']'+ ']';
+DIGIT: '\\' 'd';
+ALPHANUMERIC: '\\' 'w';
 CHARACTER: .;
