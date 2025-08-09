@@ -1,7 +1,7 @@
 grammar RegularExpression;
 
 regularExpression: pattern+ EOF;
-pattern: subpattern ONE_OR_MORE_QUANTIFIER?;
+pattern: subpattern quantifier?;
 subpattern:
     negativeCharacterGroup |
     positiveCharacterGroup |
@@ -10,6 +10,7 @@ subpattern:
     lineStart |
     lineEnd |
     character;
+quantifier: ONE_OR_MORE_QUANTIFIER | ZERO_OR_ONE_QUANTIFIER;
 negativeCharacterGroup: NEGATIVE_CHARACTER_GROUP;
 positiveCharacterGroup: POSITIVE_CHARACTER_GROUP;
 digit: DIGIT;
@@ -25,4 +26,5 @@ ALPHANUMERIC: '\\' 'w';
 LINE_START: '^';
 LINE_END: '$';
 ONE_OR_MORE_QUANTIFIER: '+';
+ZERO_OR_ONE_QUANTIFIER: '?';
 CHARACTER: .;

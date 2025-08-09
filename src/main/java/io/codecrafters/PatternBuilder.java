@@ -22,10 +22,13 @@ final class PatternBuilder extends RegularExpressionBaseListener {
 
     @Override
     public void exitPattern(RegularExpressionParser.PatternContext ctx) {
-        if (ctx.ONE_OR_MORE_QUANTIFIER() == null) {
+        var quantifier = ctx.quantifier();
+        if (quantifier == null) {
             return;
         }
-        stack.offerLast(new RepeatedPattern(stack.removeLast(), 1, Integer.MAX_VALUE));
+        stack.offerLast(
+            new RepeatedPattern(stack.removeLast(), minimum(quantifier), maximum(quantifier))
+        );
     }
 
     @Override
@@ -69,6 +72,26 @@ final class PatternBuilder extends RegularExpressionBaseListener {
 
     Pattern pattern() {
         return stack.removeLast();
+    }
+
+    private int minimum(RegularExpressionParser.QuantifierContext quantifier) {
+        if (quantifier.ZERO_OR_ONE_QUANTIFIER() != null) {
+            return 0;
+        }
+        if (quantifier.ONE_OR_MORE_QUANTIFIER() != null) {
+            return 1;
+        }
+        throw new IllegalArgumentException();
+    }
+
+    private int maximum(RegularExpressionParser.QuantifierContext quantifier) {
+        if (quantifier.ZERO_OR_ONE_QUANTIFIER() != null) {
+            return 1;
+        }
+        if (quantifier.ONE_OR_MORE_QUANTIFIER() != null) {
+            return Integer.MAX_VALUE;
+        }
+        throw new IllegalArgumentException();
     }
 
     private Set<Character> characters(String text, int from) {
