@@ -1,26 +1,37 @@
 package io.codecrafters;
 
+import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Optional;
 
 final class CompositePattern implements Pattern {
 
     private final List<Pattern> patterns;
 
-    CompositePattern(List<Pattern> patterns) {
+    private CompositePattern(List<Pattern> patterns) {
         this.patterns = patterns;
     }
 
-    @Override
-    public Optional<Integer> end(String input, int start) {
-        var end = start;
-        for (var pattern : patterns) {
-            var next = pattern.end(input, end);
-            if (next.isEmpty()) {
-                return Optional.empty();
-            }
-            end = next.get();
+    static Pattern from(List<Pattern> patterns) {
+        if (patterns.size() < 2) {
+            throw new IllegalArgumentException();
         }
-        return Optional.of(end);
+        return new CompositePattern(patterns);
+    }
+
+    @Override
+    public LinkedHashSet<Integer> matches(String input, int start) {
+        return matches(input, start, 0);
+    }
+
+    public LinkedHashSet<Integer> matches(String input, int start, int currentPattern) {
+        var matches = new LinkedHashSet<Integer>();
+        if (currentPattern == patterns.size()) {
+            matches.add(start);
+            return matches;
+        }
+        for (var match : patterns.get(currentPattern).matches(input, start)) {
+            matches.addAll(matches(input, match, currentPattern + 1));
+        }
+        return matches;
     }
 }

@@ -1,6 +1,6 @@
 package io.codecrafters;
 
-import java.util.Optional;
+import java.util.LinkedHashSet;
 
 final class RepeatedPattern implements Pattern {
 
@@ -15,18 +15,21 @@ final class RepeatedPattern implements Pattern {
     }
 
     @Override
-    public Optional<Integer> end(String input, int start) {
-        var end = start;
-        for (var i = 0; i < maximum; i++) {
-            var next = pattern.end(input, end);
-            if (next.isEmpty()) {
-                if (i < minimum) {
-                    return Optional.empty();
-                }
-                break;
-            }
-            end = next.get();
+    public LinkedHashSet<Integer> matches(String input, int start) {
+        return matches(input, start, 1);
+    }
+
+    private LinkedHashSet<Integer> matches(String input, int start, int repetition) {
+        var matches = new LinkedHashSet<Integer>();
+        if (repetition > maximum) {
+            return matches;
         }
-        return Optional.of(end);
+        for (var match : pattern.matches(input, start)) {
+            if (repetition >= minimum) {
+                matches.add(match);
+                matches.addAll(matches(input, match, repetition + 1));
+            }
+        }
+        return matches;
     }
 }

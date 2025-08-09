@@ -1,6 +1,6 @@
 package io.codecrafters;
 
-import java.util.Optional;
+import java.util.LinkedHashSet;
 import java.util.function.Function;
 
 final class LineAnchor implements Pattern {
@@ -20,10 +20,11 @@ final class LineAnchor implements Pattern {
     }
 
     @Override
-    public Optional<Integer> end(String input, int start) {
+    public LinkedHashSet<Integer> matches(String input, int start) {
+        var matches = new LinkedHashSet<Integer>();
         if (start == function.apply(input)) {
-            return Optional.of(start);
+            matches.add(start);
         }
-        return Optional.empty();
+        return matches;
     }
 }

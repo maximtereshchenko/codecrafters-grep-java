@@ -1,15 +1,16 @@
 package io.codecrafters;
 
-import java.util.Optional;
+import java.util.LinkedHashSet;
 
 abstract class SingleCharacterPattern implements Pattern {
 
     @Override
-    public final Optional<Integer> end(String input, int start) {
+    public final LinkedHashSet<Integer> matches(String input, int start) {
+        var matches = new LinkedHashSet<Integer>();
         if (start < input.length() && matches(input.charAt(start))) {
-            return Optional.of(start + 1);
+            matches.add(start + 1);
         }
-        return Optional.empty();
+        return matches;
     }
 
     abstract boolean matches(char character);

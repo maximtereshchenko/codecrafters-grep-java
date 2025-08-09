@@ -1,8 +1,8 @@
 package io.codecrafters;
 
-import java.util.Optional;
+import java.util.LinkedHashSet;
 
 interface Pattern {
 
-    Optional<Integer> end(String input, int start);
+    LinkedHashSet<Integer> matches(String input, int start);
 }

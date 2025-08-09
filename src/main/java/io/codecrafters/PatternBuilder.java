@@ -16,7 +16,7 @@ final class PatternBuilder extends RegularExpressionBaseListener {
         if (stack.size() > 1) {
             var copy = List.copyOf(stack);
             stack.clear();
-            stack.offerLast(new CompositePattern(copy));
+            stack.offerLast(CompositePattern.from(copy));
         }
     }
 

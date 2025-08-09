@@ -14,7 +14,9 @@ final class RegularExpression {
     Optional<String> match(String input) {
         return IntStream.rangeClosed(0, input.length())
                    .mapToObj(start ->
-                                 pattern.end(input, start)
+                                 pattern.matches(input, start)
+                                     .stream()
+                                     .max(Integer::compareTo)
                                      .map(end -> input.substring(start, end))
                    )
                    .flatMap(Optional::stream)
