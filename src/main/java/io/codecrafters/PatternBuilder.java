@@ -1,8 +1,8 @@
 package io.codecrafters;
 
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Deque;
-import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -10,13 +10,22 @@ import java.util.stream.IntStream;
 final class PatternBuilder extends RegularExpressionBaseListener {
 
     private final Deque<Pattern> stack = new ArrayDeque<>();
+    private final Deque<Integer> compositeStartIndexes = new ArrayDeque<>();
 
     @Override
-    public void exitRegularExpression(RegularExpressionParser.RegularExpressionContext ctx) {
-        if (stack.size() > 1) {
-            var copy = List.copyOf(stack);
-            stack.clear();
-            stack.offerLast(CompositePattern.from(copy));
+    public void enterCompositePattern(RegularExpressionParser.CompositePatternContext ctx) {
+        compositeStartIndexes.offerLast(stack.size());
+    }
+
+    @Override
+    public void exitCompositePattern(RegularExpressionParser.CompositePatternContext ctx) {
+        var start = compositeStartIndexes.removeLast();
+        if (stack.size() - start > 1) {
+            var patterns = new ArrayList<Pattern>();
+            while (stack.size() != start) {
+                patterns.addFirst(stack.removeLast());
+            }
+            stack.offerLast(CompositePattern.from(patterns));
         }
     }
 

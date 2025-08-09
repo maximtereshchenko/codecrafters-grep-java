@@ -1,6 +1,7 @@
 grammar RegularExpression;
 
-regularExpression: pattern+ EOF;
+regularExpression: compositePattern EOF;
+compositePattern: pattern+;
 pattern: subpattern quantifier?;
 subpattern:
     alternation |
@@ -13,7 +14,7 @@ subpattern:
     character |
     anyCharacter;
 quantifier: ONE_OR_MORE_QUANTIFIER | ZERO_OR_ONE_QUANTIFIER;
-alternation: LEFT_PARENTHESIS pattern PIPE pattern RIGHT_PARENTHESIS;
+alternation: LEFT_PARENTHESIS compositePattern PIPE compositePattern RIGHT_PARENTHESIS;
 negativeCharacterGroup: NEGATIVE_CHARACTER_GROUP;
 positiveCharacterGroup: POSITIVE_CHARACTER_GROUP;
 lineStart: LINE_START;
