@@ -32,6 +32,11 @@ final class PatternBuilder extends RegularExpressionBaseListener {
     }
 
     @Override
+    public void exitAlternation(RegularExpressionParser.AlternationContext ctx) {
+        stack.offerLast(new Alternation(stack.removeLast(), stack.removeLast()));
+    }
+
+    @Override
     public void exitNegativeCharacterGroup(
         RegularExpressionParser.NegativeCharacterGroupContext ctx
     ) {

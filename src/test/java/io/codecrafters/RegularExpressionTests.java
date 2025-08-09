@@ -140,6 +140,10 @@ final class RegularExpressionTests {
                     _, ., _
                     @, ., @
                     '', .,
+                    
+                    a, (a|b), a
+                    Z, (Y|Z), Z
+                    1, (@|_),
                     """
     )
     void givenRegularExpression_thenExpectedMatch(

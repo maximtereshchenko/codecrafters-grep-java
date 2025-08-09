@@ -3,6 +3,7 @@ grammar RegularExpression;
 regularExpression: pattern+ EOF;
 pattern: subpattern quantifier?;
 subpattern:
+    alternation |
     negativeCharacterGroup |
     positiveCharacterGroup |
     lineStart |
@@ -12,6 +13,7 @@ subpattern:
     character |
     anyCharacter;
 quantifier: ONE_OR_MORE_QUANTIFIER | ZERO_OR_ONE_QUANTIFIER;
+alternation: LEFT_PARENTHESIS pattern PIPE pattern RIGHT_PARENTHESIS;
 negativeCharacterGroup: NEGATIVE_CHARACTER_GROUP;
 positiveCharacterGroup: POSITIVE_CHARACTER_GROUP;
 lineStart: LINE_START;
@@ -27,6 +29,9 @@ DIGIT: '\\' 'd';
 ALPHANUMERIC: '\\' 'w';
 LINE_START: '^';
 LINE_END: '$';
+LEFT_PARENTHESIS: '(';
+RIGHT_PARENTHESIS: ')';
+PIPE: '|';
 ONE_OR_MORE_QUANTIFIER: '+';
 ZERO_OR_ONE_QUANTIFIER: '?';
 ANY_CHARACTER: '.';
