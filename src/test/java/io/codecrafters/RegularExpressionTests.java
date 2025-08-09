@@ -108,7 +108,10 @@ final class RegularExpressionTests {
                     a_A_1, [^xyz]\\w[^XYZ], a_A
                     
                     a, ^a, a
-                    a, a^,
+                    A, A^,
+                    
+                    @, @$, @
+                    _, $_,
                     """
     )
     void givenRegularExpression_thenExpectedMatch(

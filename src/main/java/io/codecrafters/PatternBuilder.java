@@ -35,8 +35,13 @@ final class PatternBuilder extends RegularExpressionBaseListener {
     }
 
     @Override
-    public void exitLineAnchor(RegularExpressionParser.LineAnchorContext ctx) {
-        patterns.add(new LineAnchor());
+    public void exitLineStart(RegularExpressionParser.LineStartContext ctx) {
+        patterns.add(LineAnchor.start());
+    }
+
+    @Override
+    public void exitLineEnd(RegularExpressionParser.LineEndContext ctx) {
+        patterns.add(LineAnchor.end());
     }
 
     @Override
