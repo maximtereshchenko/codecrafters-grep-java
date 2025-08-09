@@ -1,6 +1,7 @@
 package io.codecrafters;
 
-import java.util.ArrayList;
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -8,55 +9,66 @@ import java.util.stream.IntStream;
 
 final class PatternBuilder extends RegularExpressionBaseListener {
 
-    private final List<Pattern> patterns = new ArrayList<>();
+    private final Deque<Pattern> stack = new ArrayDeque<>();
+
+    @Override
+    public void exitRegularExpression(RegularExpressionParser.RegularExpressionContext ctx) {
+        if (stack.size() > 1) {
+            var copy = List.copyOf(stack);
+            stack.clear();
+            stack.offerLast(new CompositePattern(copy));
+        }
+    }
+
+    @Override
+    public void exitPattern(RegularExpressionParser.PatternContext ctx) {
+        if (ctx.ONE_OR_MORE_QUANTIFIER() == null) {
+            return;
+        }
+        stack.offerLast(new RepeatedPattern(stack.removeLast(), 1, Integer.MAX_VALUE));
+    }
 
     @Override
     public void exitNegativeCharacterGroup(
         RegularExpressionParser.NegativeCharacterGroupContext ctx
     ) {
-        patterns.add(CharacterGroup.negative(characters(ctx.getText(), 2)));
+        stack.offerLast(CharacterGroup.negative(characters(ctx.getText(), 2)));
     }
 
     @Override
     public void exitPositiveCharacterGroup(
         RegularExpressionParser.PositiveCharacterGroupContext ctx
     ) {
-        patterns.add(CharacterGroup.positive(characters(ctx.getText(), 1)));
+        stack.offerLast(CharacterGroup.positive(characters(ctx.getText(), 1)));
     }
 
     @Override
     public void exitDigit(RegularExpressionParser.DigitContext ctx) {
-        patterns.add(new Digit());
+        stack.offerLast(new Digit());
     }
 
     @Override
     public void exitAlphanumeric(RegularExpressionParser.AlphanumericContext ctx) {
-        patterns.add(new Alphanumeric());
+        stack.offerLast(new Alphanumeric());
     }
 
     @Override
     public void exitLineStart(RegularExpressionParser.LineStartContext ctx) {
-        patterns.add(LineAnchor.start());
+        stack.offerLast(LineAnchor.start());
     }
 
     @Override
     public void exitLineEnd(RegularExpressionParser.LineEndContext ctx) {
-        patterns.add(LineAnchor.end());
+        stack.offerLast(LineAnchor.end());
     }
 
     @Override
     public void exitCharacter(RegularExpressionParser.CharacterContext ctx) {
-        patterns.add(new SameCharacter(ctx.getText().charAt(0)));
+        stack.offerLast(new SameCharacter(ctx.getText().charAt(0)));
     }
 
     Pattern pattern() {
-        if (patterns.isEmpty()) {
-            throw new IllegalStateException();
-        }
-        if (patterns.size() == 1) {
-            return patterns.getFirst();
-        }
-        return new CompositePattern(patterns);
+        return stack.removeLast();
     }
 
     private Set<Character> characters(String text, int from) {

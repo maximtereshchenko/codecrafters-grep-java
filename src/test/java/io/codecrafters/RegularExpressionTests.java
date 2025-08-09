@@ -115,6 +115,12 @@ final class RegularExpressionTests {
                     '', ^$, ''
                     @, @$, @
                     _, $_,
+                    
+                    a, a+, a
+                    aabb, a+, aa
+                    12, \\d+, 12
+                    A, a+,
+                    '', Z+,
                     """
     )
     void givenRegularExpression_thenExpectedMatch(

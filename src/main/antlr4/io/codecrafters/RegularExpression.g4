@@ -1,13 +1,15 @@
 grammar RegularExpression;
 
-regularExpression: (negativeCharacterGroup |
+regularExpression: pattern+ EOF;
+pattern: subpattern ONE_OR_MORE_QUANTIFIER?;
+subpattern:
+    negativeCharacterGroup |
     positiveCharacterGroup |
     digit |
     alphanumeric |
     lineStart |
     lineEnd |
-    character)+
-    EOF;
+    character;
 negativeCharacterGroup: NEGATIVE_CHARACTER_GROUP;
 positiveCharacterGroup: POSITIVE_CHARACTER_GROUP;
 digit: DIGIT;
@@ -22,4 +24,5 @@ DIGIT: '\\' 'd';
 ALPHANUMERIC: '\\' 'w';
 LINE_START: '^';
 LINE_END: '$';
+ONE_OR_MORE_QUANTIFIER: '+';
 CHARACTER: .;
