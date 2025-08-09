@@ -11,31 +11,36 @@ final class PatternBuilder extends RegularExpressionBaseListener {
     private final List<Pattern> patterns = new ArrayList<>();
 
     @Override
-    public void enterNegativeCharacterGroup(
+    public void exitNegativeCharacterGroup(
         RegularExpressionParser.NegativeCharacterGroupContext ctx
     ) {
         patterns.add(CharacterGroup.negative(characters(ctx.getText(), 2)));
     }
 
     @Override
-    public void enterPositiveCharacterGroup(
+    public void exitPositiveCharacterGroup(
         RegularExpressionParser.PositiveCharacterGroupContext ctx
     ) {
         patterns.add(CharacterGroup.positive(characters(ctx.getText(), 1)));
     }
 
     @Override
-    public void enterDigit(RegularExpressionParser.DigitContext ctx) {
+    public void exitDigit(RegularExpressionParser.DigitContext ctx) {
         patterns.add(new Digit());
     }
 
     @Override
-    public void enterAlphanumeric(RegularExpressionParser.AlphanumericContext ctx) {
+    public void exitAlphanumeric(RegularExpressionParser.AlphanumericContext ctx) {
         patterns.add(new Alphanumeric());
     }
 
     @Override
-    public void enterCharacter(RegularExpressionParser.CharacterContext ctx) {
+    public void exitLineAnchor(RegularExpressionParser.LineAnchorContext ctx) {
+        patterns.add(new LineAnchor());
+    }
+
+    @Override
+    public void exitCharacter(RegularExpressionParser.CharacterContext ctx) {
         patterns.add(new SameCharacter(ctx.getText().charAt(0)));
     }
 

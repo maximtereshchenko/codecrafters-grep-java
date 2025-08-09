@@ -101,10 +101,14 @@ final class RegularExpressionTests {
                     ' ', [^1 a],
                     _, [^Z_@],
                     @, [^1@_],
+                    
                     a_A_1, A_1, A_1
                     a_A_1, \\w\\d, _1
                     a_A_1, [abc]\\w[ABC]\\w[123], a_A_1
                     a_A_1, [^xyz]\\w[^XYZ], a_A
+                    
+                    a, ^a, a
+                    a, a^,
                     """
     )
     void givenRegularExpression_thenExpectedMatch(
