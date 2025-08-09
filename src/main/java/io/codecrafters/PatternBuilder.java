@@ -31,12 +31,7 @@ final class PatternBuilder extends RegularExpressionBaseListener {
     }
 
     @Override
-    public void exitAlternation(RegularExpressionParser.AlternationContext ctx) {
-        stack.offerLast(new Alternation(stack.removeLast(), stack.removeLast()));
-    }
-
-    @Override
-    public void exitPattern(RegularExpressionParser.PatternContext ctx) {
+    public void exitRepeatedPattern(RegularExpressionParser.RepeatedPatternContext ctx) {
         var quantifier = ctx.quantifier();
         if (quantifier == null) {
             return;
@@ -44,6 +39,11 @@ final class PatternBuilder extends RegularExpressionBaseListener {
         stack.offerLast(
             new RepeatedPattern(stack.removeLast(), minimum(quantifier), maximum(quantifier))
         );
+    }
+
+    @Override
+    public void exitAlternation(RegularExpressionParser.AlternationContext ctx) {
+        stack.offerLast(new Alternation(stack.removeLast(), stack.removeLast()));
     }
 
     @Override

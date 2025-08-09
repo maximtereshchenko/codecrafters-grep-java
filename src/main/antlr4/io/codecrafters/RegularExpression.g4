@@ -1,9 +1,10 @@
 grammar RegularExpression;
 
-regularExpression: compositePattern EOF;
-compositePattern: (pattern alternation?)+;
-alternation: PIPE compositePattern;
-pattern: basePattern quantifier?;
+regularExpression: pattern EOF;
+pattern: compositePattern alternation?;
+compositePattern: repeatedPattern+;
+repeatedPattern: basePattern quantifier?;
+alternation: PIPE compositePattern alternation?;
 basePattern:
     group |
     negativeCharacterGroup |
@@ -15,7 +16,7 @@ basePattern:
     character |
     anyCharacter;
 quantifier: ONE_OR_MORE_QUANTIFIER | ZERO_OR_ONE_QUANTIFIER;
-group: LEFT_PARENTHESIS compositePattern RIGHT_PARENTHESIS;
+group: LEFT_PARENTHESIS pattern RIGHT_PARENTHESIS;
 negativeCharacterGroup: NEGATIVE_CHARACTER_GROUP;
 positiveCharacterGroup: POSITIVE_CHARACTER_GROUP;
 lineStart: LINE_START;
