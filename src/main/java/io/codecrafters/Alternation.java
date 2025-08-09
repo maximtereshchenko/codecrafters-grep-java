@@ -1,6 +1,6 @@
 package io.codecrafters;
 
-import java.util.LinkedHashSet;
+import java.util.TreeSet;
 
 final class Alternation implements Pattern {
 
@@ -13,8 +13,8 @@ final class Alternation implements Pattern {
     }
 
     @Override
-    public LinkedHashSet<Integer> matches(String input, int start) {
-        var matches = new LinkedHashSet<Integer>();
+    public TreeSet<Integer> matches(String input, int start) {
+        var matches = new TreeSet<Integer>();
         matches.addAll(left.matches(input, start));
         matches.addAll(right.matches(input, start));
         return matches;

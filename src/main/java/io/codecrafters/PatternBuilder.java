@@ -10,6 +10,7 @@ import java.util.stream.IntStream;
 final class PatternBuilder extends RegularExpressionBaseListener {
 
     private final Deque<Pattern> stack = new ArrayDeque<>();
+    //TODO
     private final Deque<Integer> compositeStartIndexes = new ArrayDeque<>();
 
     @Override
@@ -30,6 +31,11 @@ final class PatternBuilder extends RegularExpressionBaseListener {
     }
 
     @Override
+    public void exitAlternation(RegularExpressionParser.AlternationContext ctx) {
+        stack.offerLast(new Alternation(stack.removeLast(), stack.removeLast()));
+    }
+
+    @Override
     public void exitPattern(RegularExpressionParser.PatternContext ctx) {
         var quantifier = ctx.quantifier();
         if (quantifier == null) {
@@ -38,11 +44,6 @@ final class PatternBuilder extends RegularExpressionBaseListener {
         stack.offerLast(
             new RepeatedPattern(stack.removeLast(), minimum(quantifier), maximum(quantifier))
         );
-    }
-
-    @Override
-    public void exitAlternation(RegularExpressionParser.AlternationContext ctx) {
-        stack.offerLast(new Alternation(stack.removeLast(), stack.removeLast()));
     }
 
     @Override

@@ -1,7 +1,7 @@
 package io.codecrafters;
 
-import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.TreeSet;
 
 final class CompositePattern implements Pattern {
 
@@ -19,12 +19,12 @@ final class CompositePattern implements Pattern {
     }
 
     @Override
-    public LinkedHashSet<Integer> matches(String input, int start) {
+    public TreeSet<Integer> matches(String input, int start) {
         return matches(input, start, 0);
     }
 
-    public LinkedHashSet<Integer> matches(String input, int start, int currentPattern) {
-        var matches = new LinkedHashSet<Integer>();
+    public TreeSet<Integer> matches(String input, int start, int currentPattern) {
+        var matches = new TreeSet<Integer>();
         if (currentPattern == patterns.size()) {
             matches.add(start);
             return matches;

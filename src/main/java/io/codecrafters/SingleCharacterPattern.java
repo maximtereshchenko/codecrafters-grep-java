@@ -1,12 +1,12 @@
 package io.codecrafters;
 
-import java.util.LinkedHashSet;
+import java.util.TreeSet;
 
 abstract class SingleCharacterPattern implements Pattern {
 
     @Override
-    public final LinkedHashSet<Integer> matches(String input, int start) {
-        var matches = new LinkedHashSet<Integer>();
+    public final TreeSet<Integer> matches(String input, int start) {
+        var matches = new TreeSet<Integer>();
         if (start < input.length() && matches(input.charAt(start))) {
             matches.add(start + 1);
         }

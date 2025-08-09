@@ -1,6 +1,6 @@
 package io.codecrafters;
 
-import java.util.LinkedHashSet;
+import java.util.TreeSet;
 
 final class RepeatedPattern implements Pattern {
 
@@ -15,12 +15,12 @@ final class RepeatedPattern implements Pattern {
     }
 
     @Override
-    public LinkedHashSet<Integer> matches(String input, int start) {
+    public TreeSet<Integer> matches(String input, int start) {
         return matches(input, start, 0);
     }
 
-    private LinkedHashSet<Integer> matches(String input, int start, int repeated) {
-        var matches = new LinkedHashSet<Integer>();
+    private TreeSet<Integer> matches(String input, int start, int repeated) {
+        var matches = new TreeSet<Integer>();
         if (repeated > maximum) {
             return matches;
         }

@@ -1,6 +1,6 @@
 package io.codecrafters;
 
-import java.util.LinkedHashSet;
+import java.util.TreeSet;
 import java.util.function.Function;
 
 final class LineAnchor implements Pattern {
@@ -20,8 +20,8 @@ final class LineAnchor implements Pattern {
     }
 
     @Override
-    public LinkedHashSet<Integer> matches(String input, int start) {
-        var matches = new LinkedHashSet<Integer>();
+    public TreeSet<Integer> matches(String input, int start) {
+        var matches = new TreeSet<Integer>();
         if (start == function.apply(input)) {
             matches.add(start);
         }

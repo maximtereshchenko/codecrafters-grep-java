@@ -144,6 +144,7 @@ final class RegularExpressionTests {
                     a, (a|b), a
                     Z, (Y|Z), Z
                     @ 123, @ (123|___), @ 123
+                    z, (x|y|z), z
                     1, (@|_),
                     """
     )
