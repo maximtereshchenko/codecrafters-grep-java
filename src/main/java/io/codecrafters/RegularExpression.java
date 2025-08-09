@@ -12,7 +12,7 @@ final class RegularExpression {
     }
 
     Optional<String> match(String input) {
-        return IntStream.range(0, input.length())
+        return IntStream.rangeClosed(0, input.length())
                    .mapToObj(start ->
                                  pattern.end(input, start)
                                      .map(end -> input.substring(start, end))

@@ -6,7 +6,7 @@ abstract class SingleCharacterPattern implements Pattern {
 
     @Override
     public final Optional<Integer> end(String input, int start) {
-        if (matches(input.charAt(start))) {
+        if (start < input.length() && matches(input.charAt(start))) {
             return Optional.of(start + 1);
         }
         return Optional.empty();

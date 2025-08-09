@@ -107,9 +107,12 @@ final class RegularExpressionTests {
                     a_A_1, [abc]\\w[ABC]\\w[123], a_A_1
                     a_A_1, [^xyz]\\w[^XYZ], a_A
                     
+                    '', ^, ''
                     a, ^a, a
                     A, A^,
                     
+                    '', $, ''
+                    '', ^$, ''
                     @, @$, @
                     _, $_,
                     """

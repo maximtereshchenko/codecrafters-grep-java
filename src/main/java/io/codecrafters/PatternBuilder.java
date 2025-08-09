@@ -50,6 +50,12 @@ final class PatternBuilder extends RegularExpressionBaseListener {
     }
 
     Pattern pattern() {
+        if (patterns.isEmpty()) {
+            throw new IllegalStateException();
+        }
+        if (patterns.size() == 1) {
+            return patterns.getFirst();
+        }
         return new CompositePattern(patterns);
     }
 
