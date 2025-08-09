@@ -16,19 +16,19 @@ final class RepeatedPattern implements Pattern {
 
     @Override
     public LinkedHashSet<Integer> matches(String input, int start) {
-        return matches(input, start, 1);
+        return matches(input, start, 0);
     }
 
-    private LinkedHashSet<Integer> matches(String input, int start, int repetition) {
+    private LinkedHashSet<Integer> matches(String input, int start, int repeated) {
         var matches = new LinkedHashSet<Integer>();
-        if (repetition > maximum) {
+        if (repeated > maximum) {
             return matches;
         }
+        if (repeated >= minimum) {
+            matches.add(start);
+        }
         for (var match : pattern.matches(input, start)) {
-            if (repetition >= minimum) {
-                matches.add(match);
-                matches.addAll(matches(input, match, repetition + 1));
-            }
+            matches.addAll(matches(input, match, repeated + 1));
         }
         return matches;
     }

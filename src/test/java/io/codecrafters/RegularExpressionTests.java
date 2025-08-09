@@ -126,6 +126,7 @@ final class RegularExpressionTests {
                     a, a?, a
                     12, \\d?, 1
                     @@@, @?@, @@
+                    XYZ, Y1?Z, YZ
                     """
     )
     void givenRegularExpression_thenExpectedMatch(
