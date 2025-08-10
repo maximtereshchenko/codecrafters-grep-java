@@ -153,6 +153,7 @@ final class RegularExpressionTests {
                     1 a @ 1 a _, (\\d) (\\w) @ \\1 \\2 _, 1 a @ 1 a _
                     123 @_Z, (\\d+) \\1,
                     1 a @ 2 a _, (\\d) (\\w) @ \\1 \\2 _,
+                    AB ABAB AB, ((AB) \\2)\\1, AB ABAB AB
                     """
     )
     void givenRegularExpression_thenExpectedMatch(
