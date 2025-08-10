@@ -12,6 +12,8 @@ final class PatternBuilder extends RegularExpressionBaseListener {
     private final Deque<Pattern> stack = new ArrayDeque<>();
     //TODO
     private final Deque<Integer> compositeStartIndexes = new ArrayDeque<>();
+    //TODO
+    private int groupIndex = 0;
 
     @Override
     public void enterCompositePattern(RegularExpressionParser.CompositePatternContext ctx) {
@@ -47,6 +49,16 @@ final class PatternBuilder extends RegularExpressionBaseListener {
     }
 
     @Override
+    public void enterGroup(RegularExpressionParser.GroupContext ctx) {
+        groupIndex++;
+    }
+
+    @Override
+    public void exitGroup(RegularExpressionParser.GroupContext ctx) {
+        stack.offerLast(new Group(groupIndex, stack.removeLast()));
+    }
+
+    @Override
     public void exitNegativeCharacterGroup(
         RegularExpressionParser.NegativeCharacterGroupContext ctx
     ) {
@@ -78,6 +90,15 @@ final class PatternBuilder extends RegularExpressionBaseListener {
     @Override
     public void exitAlphanumeric(RegularExpressionParser.AlphanumericContext ctx) {
         stack.offerLast(new Alphanumeric());
+    }
+
+    @Override
+    public void exitBackReference(RegularExpressionParser.BackReferenceContext ctx) {
+        stack.offerLast(
+            new BackReference(
+                Integer.parseInt(ctx.BACK_REFERENCE().getText().substring(1))
+            )
+        );
     }
 
     @Override

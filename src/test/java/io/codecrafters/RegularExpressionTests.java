@@ -147,6 +147,12 @@ final class RegularExpressionTests {
                     z, (x|y|z), z
                     123, (abc|ABC|123)?, 123
                     1, (@|_),
+                    
+                    abc abc, (abc) \\1, abc abc
+                    xyz xyz, (\\w+) \\1, xyz xyz
+                    1 a @ 1 a _, (\\d) (\\w) @ \\1 \\2 _, 1 a @ 1 a _
+                    123 @_Z, (\\d+) \\1,
+                    1 a @ 2 a _, (\\d) (\\w) @ \\1 \\2 _,
                     """
     )
     void givenRegularExpression_thenExpectedMatch(

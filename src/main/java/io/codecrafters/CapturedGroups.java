@@ -32,22 +32,30 @@ final class CapturedGroups {
     }
 
     int matchEnd() {
-        return match().end();
+        return indexToEnd.get(MATCH_GROUP_INDEX).end();
     }
 
     CapturedGroups withMatchEnd(int end) {
-        var copy = new HashMap<>(indexToEnd);
-        copy.put(MATCH_GROUP_INDEX, new Range(match().start(), end));
-        return new CapturedGroups(copy);
+        return with(MATCH_GROUP_INDEX, new Range(indexToEnd.get(MATCH_GROUP_INDEX).start(), end));
     }
 
     String match(String input) {
-        var match = match();
-        return input.substring(match.start(), match.end());
+        return group(MATCH_GROUP_INDEX, input);
     }
 
-    private Range match() {
-        return indexToEnd.get(MATCH_GROUP_INDEX);
+    String group(int index, String original) {
+        var range = indexToEnd.get(index);
+        return original.substring(range.start(), range.end());
+    }
+
+    CapturedGroups withGroup(int index, int start) {
+        return with(index, new Range(start, indexToEnd.get(MATCH_GROUP_INDEX).end()));
+    }
+
+    private CapturedGroups with(int index, Range range) {
+        var copy = new HashMap<>(indexToEnd);
+        copy.put(index, range);
+        return new CapturedGroups(copy);
     }
 
     private record Range(int start, int end) {}
