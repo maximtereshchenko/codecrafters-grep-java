@@ -1,6 +1,7 @@
 package io.codecrafters;
 
-import java.util.TreeSet;
+import java.util.HashSet;
+import java.util.Set;
 
 final class Alternation implements Pattern {
 
@@ -13,10 +14,10 @@ final class Alternation implements Pattern {
     }
 
     @Override
-    public TreeSet<Integer> matches(String input, int start) {
-        var matches = new TreeSet<Integer>();
-        matches.addAll(left.matches(input, start));
-        matches.addAll(right.matches(input, start));
-        return matches;
+    public Set<CapturedGroups> capturedGroups(String input, CapturedGroups previous) {
+        var capturedGroups = new HashSet<CapturedGroups>();
+        capturedGroups.addAll(left.capturedGroups(input, previous));
+        capturedGroups.addAll(right.capturedGroups(input, previous));
+        return capturedGroups;
     }
 }

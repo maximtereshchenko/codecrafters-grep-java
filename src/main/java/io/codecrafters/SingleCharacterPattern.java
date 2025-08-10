@@ -1,16 +1,16 @@
 package io.codecrafters;
 
-import java.util.TreeSet;
+import java.util.Set;
 
 abstract class SingleCharacterPattern implements Pattern {
 
     @Override
-    public final TreeSet<Integer> matches(String input, int start) {
-        var matches = new TreeSet<Integer>();
-        if (start < input.length() && matches(input.charAt(start))) {
-            matches.add(start + 1);
+    public final Set<CapturedGroups> capturedGroups(String input, CapturedGroups previous) {
+        var match = previous.matchEnd();
+        if (match < input.length() && matches(input.charAt(match))) {
+            return Set.of(previous.withMatchEnd(match + 1));
         }
-        return matches;
+        return Set.of();
     }
 
     abstract boolean matches(char character);

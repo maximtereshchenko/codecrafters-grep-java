@@ -1,6 +1,7 @@
 package io.codecrafters;
 
-import java.util.TreeSet;
+import java.util.HashSet;
+import java.util.Set;
 
 final class RepeatedPattern implements Pattern {
 
@@ -15,21 +16,25 @@ final class RepeatedPattern implements Pattern {
     }
 
     @Override
-    public TreeSet<Integer> matches(String input, int start) {
-        return matches(input, start, 0);
+    public Set<CapturedGroups> capturedGroups(String input, CapturedGroups previous) {
+        return capturedGroups(input, previous, 0);
     }
 
-    private TreeSet<Integer> matches(String input, int start, int repeated) {
-        var matches = new TreeSet<Integer>();
+    private Set<CapturedGroups> capturedGroups(
+        String input,
+        CapturedGroups previous,
+        int repeated
+    ) {
+        var capturedGroups = new HashSet<CapturedGroups>();
         if (repeated > maximum) {
-            return matches;
+            return capturedGroups;
         }
         if (repeated >= minimum) {
-            matches.add(start);
+            capturedGroups.add(previous);
         }
-        for (var match : pattern.matches(input, start)) {
-            matches.addAll(matches(input, match, repeated + 1));
+        for (var fromPattern : pattern.capturedGroups(input, previous)) {
+            capturedGroups.addAll(capturedGroups(input, fromPattern, repeated + 1));
         }
-        return matches;
+        return capturedGroups;
     }
 }

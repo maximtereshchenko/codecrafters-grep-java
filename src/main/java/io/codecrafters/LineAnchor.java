@@ -1,6 +1,6 @@
 package io.codecrafters;
 
-import java.util.TreeSet;
+import java.util.Set;
 import java.util.function.Function;
 
 final class LineAnchor implements Pattern {
@@ -20,11 +20,10 @@ final class LineAnchor implements Pattern {
     }
 
     @Override
-    public TreeSet<Integer> matches(String input, int start) {
-        var matches = new TreeSet<Integer>();
-        if (start == function.apply(input)) {
-            matches.add(start);
+    public Set<CapturedGroups> capturedGroups(String input, CapturedGroups previous) {
+        if (previous.matchEnd() == function.apply(input)) {
+            return Set.of(previous);
         }
-        return matches;
+        return Set.of();
     }
 }

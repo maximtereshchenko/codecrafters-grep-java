@@ -1,8 +1,8 @@
 package io.codecrafters;
 
-import java.util.TreeSet;
+import java.util.Set;
 
 interface Pattern {
 
-    TreeSet<Integer> matches(String input, int start);
+    Set<CapturedGroups> capturedGroups(String input, CapturedGroups previous);
 }
