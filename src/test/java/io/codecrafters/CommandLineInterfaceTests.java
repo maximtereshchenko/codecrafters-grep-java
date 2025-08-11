@@ -108,11 +108,37 @@ final class CommandLineInterfaceTests {
             );
     }
 
+    @Test
+    void givenDirectory_whenMatched_thenMatchingLineInEachFilePrinted(@TempDir Path path)
+        throws IOException {
+        var first = Files.write(path.resolve("first"), List.of("match", "not match"));
+        var second = Files.write(path.resolve("second"), List.of("not match", "match"));
+        var outputStream = new ByteArrayOutputStream();
+        var commandLineInterface = commandLineInterface(
+            Reader.nullReader(),
+            outputStream,
+            "-E",
+            "regular expression",
+            "-r",
+            path.toString()
+        );
+
+        assertThat(commandLineInterface.exitCode()).isZero();
+        assertThat(outputStream.toString(StandardCharsets.UTF_8))
+            .isEqualToIgnoringNewLines(
+                """
+                %s:match
+                %s:match
+                """
+                    .formatted(first, second)
+            );
+    }
+
     private CommandLineInterface commandLineInterface(
         Reader reader,
         OutputStream outputStream,
         String... args
-    ) {
+    ) throws IOException {
         return Arguments.from(args)
                    .commandLineInterface(
                        new FakeCompiler(),
