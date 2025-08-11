@@ -1,94 +1,40 @@
 package io.codecrafters.cli;
 
 import io.codecrafters.core.RegularExpression;
-import io.codecrafters.core.RegularExpressionCompiler;
 
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintStream;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.util.function.Consumer;
+import java.util.List;
 
 public final class CommandLineInterface {
 
     private final RegularExpression regularExpression;
-    private final BufferedReaderSupplier readerSupplier;
-    private final Consumer<String> lineConsumer;
+    private final BufferedReader standardInput;
+    private final PrintStream printStream;
+    private final List<Source> sources;
 
-    private CommandLineInterface(
+    CommandLineInterface(
         RegularExpression regularExpression,
-        BufferedReaderSupplier readerSupplier,
-        Consumer<String> lineConsumer
+        BufferedReader standardInput,
+        PrintStream printStream,
+        List<Source> sources
     ) {
         this.regularExpression = regularExpression;
-        this.readerSupplier = readerSupplier;
-        this.lineConsumer = lineConsumer;
-    }
-
-    public static CommandLineInterface from(
-        RegularExpressionCompiler compiler,
-        BufferedReader standardInputReader,
-        PrintStream printStream,
-        String[] args
-    ) {
-        var arguments = Arguments.from(args);
-        return new CommandLineInterface(
-            compiler.regularExpression(arguments.regularExpression()),
-            bufferedReaderSupplier(arguments, standardInputReader),
-            lineConsumer(arguments, printStream)
-        );
-    }
-
-    private static BufferedReaderSupplier bufferedReaderSupplier(
-        Arguments arguments,
-        BufferedReader standardInputReader
-    ) {
-        if (arguments.path() == null) {
-            return () -> standardInputReader;
-        }
-        return () -> Files.newBufferedReader(arguments.path());
-    }
-
-    private static Consumer<String> lineConsumer(Arguments arguments, PrintStream printStream) {
-        if (arguments.path() == null) {
-            return line -> {};
-        }
-        return printStream::println;
+        this.standardInput = standardInput;
+        this.printStream = printStream;
+        this.sources = sources;
     }
 
     public int exitCode() throws IOException {
-        try (var reader = readerSupplier.reader()) {
-            var exitCode = 1;
-            for (var line = reader.readLine(); line != null; line = reader.readLine()) {
-                if (regularExpression.match(line).isPresent()) {
-                    lineConsumer.accept(line);
-                    exitCode = 0;
-                }
+        var exitCode = 1;
+        for (var source : sources) {
+            var matches = source.matches(regularExpression, standardInput);
+            if (!matches.isEmpty()) {
+                exitCode = 0;
             }
-            return exitCode;
+            matches.forEach(match -> match.accept(printStream));
         }
-    }
-
-    @FunctionalInterface
-    private interface BufferedReaderSupplier {
-
-        BufferedReader reader() throws IOException;
-    }
-
-    private record Arguments(String regularExpression, Path path) {
-
-        static Arguments from(String[] args) {
-            var regularExpression = "";
-            Path path = null;
-            for (var i = 0; i < args.length; i++) {
-                switch (args[i]) {
-                    case "-E" -> regularExpression = args[++i];
-                    default -> path = Paths.get(args[i]);
-                }
-            }
-            return new Arguments(regularExpression, path);
-        }
+        return exitCode;
     }
 }

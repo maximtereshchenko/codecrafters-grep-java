@@ -1,6 +1,6 @@
 package io.codecrafters;
 
-import io.codecrafters.cli.CommandLineInterface;
+import io.codecrafters.cli.Arguments;
 import io.codecrafters.core.AntlrCompiler;
 
 import java.io.BufferedReader;
@@ -11,11 +11,11 @@ final class Main {
 
     public static void main(String[] args) throws IOException {
         System.exit(
-            CommandLineInterface.from(
+            Arguments.from(args)
+                .commandLineInterface(
                     new AntlrCompiler(),
                     new BufferedReader(new InputStreamReader(System.in)),
-                    System.out,
-                    args
+                    System.out
                 )
                 .exitCode()
         );
