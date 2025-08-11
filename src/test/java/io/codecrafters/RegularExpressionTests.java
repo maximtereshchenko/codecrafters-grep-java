@@ -1,6 +1,7 @@
 package io.codecrafters;
 
-import io.codecrafters.core.RegularExpressionFactory;
+import io.codecrafters.core.AntlrCompiler;
+import io.codecrafters.core.RegularExpressionCompiler;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -12,7 +13,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 final class RegularExpressionTests {
 
-    private final RegularExpressionFactory factory = new RegularExpressionFactory();
+    private final RegularExpressionCompiler compiler = new AntlrCompiler();
 
     @ParameterizedTest
     @CsvSource(
@@ -162,13 +163,13 @@ final class RegularExpressionTests {
         String regularExpression,
         String match
     ) {
-        assertThat(factory.regularExpression(regularExpression).match(input))
+        assertThat(compiler.regularExpression(regularExpression).match(input))
             .isEqualTo(Optional.ofNullable(match));
     }
 
     @Test
     void givenSyntaxError_thenExceptionThrown() {
-        assertThatThrownBy(() -> factory.regularExpression(""))
+        assertThatThrownBy(() -> compiler.regularExpression(""))
             .isInstanceOf(IllegalStateException.class);
     }
 }

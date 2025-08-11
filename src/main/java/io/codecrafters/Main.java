@@ -1,7 +1,7 @@
 package io.codecrafters;
 
+import io.codecrafters.core.AntlrCompiler;
 import io.codecrafters.core.RegularExpression;
-import io.codecrafters.core.RegularExpressionFactory;
 
 import java.util.Scanner;
 
@@ -12,7 +12,7 @@ final class Main {
     }
 
     private static RegularExpression regularExpression(String regularExpression) {
-        return new RegularExpressionFactory().regularExpression(regularExpression);
+        return new AntlrCompiler().regularExpression(regularExpression);
     }
 
     private static int exitCode(RegularExpression regularExpression, String input) {
