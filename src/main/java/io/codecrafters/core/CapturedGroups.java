@@ -1,4 +1,4 @@
-package io.codecrafters;
+package io.codecrafters.core;
 
 import java.util.HashMap;
 import java.util.Map;

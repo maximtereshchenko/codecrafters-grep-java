@@ -1,4 +1,4 @@
-package io.codecrafters;
+package io.codecrafters.core;
 
 import java.util.HashSet;
 import java.util.Set;

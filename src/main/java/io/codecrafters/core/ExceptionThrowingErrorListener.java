@@ -1,4 +1,4 @@
-package io.codecrafters;
+package io.codecrafters.core;
 
 import org.antlr.v4.runtime.BaseErrorListener;
 import org.antlr.v4.runtime.RecognitionException;

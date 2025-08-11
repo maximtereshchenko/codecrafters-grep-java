@@ -1,4 +1,4 @@
-package io.codecrafters;
+package io.codecrafters.core;
 
 final class SameCharacter extends SingleCharacterPattern {
 

@@ -1,5 +1,8 @@
 package io.codecrafters;
 
+import io.codecrafters.core.RegularExpression;
+import io.codecrafters.core.RegularExpressionFactory;
+
 import java.util.Scanner;
 
 final class Main {

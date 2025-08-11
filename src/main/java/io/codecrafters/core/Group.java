@@ -1,4 +1,4 @@
-package io.codecrafters;
+package io.codecrafters.core;
 
 import java.util.Set;
 import java.util.stream.Collectors;

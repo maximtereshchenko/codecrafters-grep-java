@@ -1,11 +1,11 @@
-package io.codecrafters;
+package io.codecrafters.core;
 
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.Optional;
 import java.util.stream.IntStream;
 
-final class RegularExpression {
+public final class RegularExpression {
 
     private final Pattern pattern;
 
@@ -13,7 +13,7 @@ final class RegularExpression {
         this.pattern = pattern;
     }
 
-    Optional<String> match(String input) {
+    public Optional<String> match(String input) {
         return IntStream.rangeClosed(0, input.length())
                    .mapToObj(start -> pattern.capturedGroups(input, new CapturedGroups(start)))
                    .flatMap(Collection::stream)

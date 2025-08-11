@@ -1,4 +1,7 @@
-package io.codecrafters;
+package io.codecrafters.core;
+
+import io.codecrafters.RegularExpressionBaseListener;
+import io.codecrafters.RegularExpressionParser;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
