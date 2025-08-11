@@ -60,6 +60,27 @@ final class CommandLineInterfaceTests {
             .isEqualToIgnoringNewLines("match");
     }
 
+    @Test
+    void givenSingleFile_whenMatchedMultipleLines_thenMatchingLinesPrinted(@TempDir Path path)
+        throws IOException {
+        var file = Files.write(path.resolve("file"), List.of("match", "not match", "match"));
+        var outputStream = new ByteArrayOutputStream();
+        var commandLineInterface = commandLineInterface(
+            Reader.nullReader(),
+            outputStream,
+            "-E",
+            "regular expression",
+            file.toString()
+        );
+
+        assertThat(commandLineInterface.exitCode()).isZero();
+        assertThat(outputStream.toString(StandardCharsets.UTF_8))
+            .isEqualToIgnoringNewLines("""
+                                       match
+                                       match
+                                       """);
+    }
+
     private CommandLineInterface commandLineInterface(
         Reader reader,
         OutputStream outputStream,
