@@ -10,12 +10,11 @@ public final class AntlrCompiler implements RegularExpressionCompiler {
 
     @Override
     public RegularExpression regularExpression(String regularExpression) {
-        var builder = new PatternBuilder();
-        new ParseTreeWalker()
-            .walk(
-                builder,
-                regularExpressionParser(regularExpression).regularExpression()
-            );
+        var builder = PatternBuilder.newInstance();
+        ParseTreeWalker.DEFAULT.walk(
+            builder,
+            regularExpressionParser(regularExpression).regularExpression()
+        );
         return new PatternBasedRegularExpression(builder.pattern());
     }
 
