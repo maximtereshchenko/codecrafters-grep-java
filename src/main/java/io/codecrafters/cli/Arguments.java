@@ -49,8 +49,10 @@ public final class Arguments {
             return List.of(new StandardInputSource());
         }
         if (paths.size() == 1) {
-            return List.of(new SingleFileSource(paths.getFirst()));
+            return List.of(new FileSource(paths.getFirst(), path -> ""));
         }
-        return List.of(new MultipleFilesSource(paths));
+        return paths.stream()
+                   .<Source>map(path -> new FileSource(path, "%s:"::formatted))
+                   .toList();
     }
 }
